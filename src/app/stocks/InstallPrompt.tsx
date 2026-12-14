@@ -27,7 +27,7 @@ type BeforeInstallPromptEvent = Event & {
     userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-function isStandalone(): boolean {
+export function isStandalone(): boolean {
     if (typeof window === "undefined") return false;
     return (
         window.matchMedia("(display-mode: standalone)").matches ||
@@ -36,7 +36,7 @@ function isStandalone(): boolean {
     );
 }
 
-function isIos(): boolean {
+export function isIos(): boolean {
     if (typeof window === "undefined") return false;
     const ua = window.navigator.userAgent;
     if (/iPad|iPhone|iPod/.test(ua)) return true;

@@ -150,6 +150,38 @@ async function getSessionClosePrice(symbol: string, market: StockMarket, closeAt
     return Number.isFinite(n) ? n : null;
 }
 
+/**
+ * 캐시 없이 바로 받는다. 푸시 판정용이라 5분 묵은 값을 쓰면 알림이 늦고,
+ * 데이터 캐시를 거치면 크론이 돌 때마다 ISR Write로 잡힌다(11월 한도 초과 원인 중 하나).
+ */
+async function fapiFresh<T>(path: string): Promise<T | null> {
+    for (const host of FAPI_HOSTS) {
+        try {
+            const res = await fetch(`https://${host}/fapi/v1${path}`, { headers: UA, cache: "no-store" });
+            if (!res.ok) continue;
+            return (await res.json()) as T;
+        } catch {
+            // 다음 호스트로 폴백
+        }
+    }
+    return null;
+}
+
+export type MoveSinceClose = { price: number; closePrice: number; closeAt: number; pct: number };
+
+/** 직전 정규장 마감 시점 토큰 가격 대비 지금 얼마나 움직였나 (종목 페이지 "마감 이후 변화"와 같은 기준) */
+export async function getMoveSinceClose(symbol: string, market: StockMarket): Promise<MoveSinceClose | null> {
+    const closeAt = getLastSessionCloseMs(market);
+    const [ticker, k] = await Promise.all([
+        fapiFresh<{ price: string }>(`/ticker/price?symbol=${symbol}USDT`),
+        fapiFresh<unknown[][]>(`/klines?symbol=${symbol}USDT&interval=15m&startTime=${closeAt}&limit=1`),
+    ]);
+    const price = Number(ticker?.price);
+    const closePrice = Number(k?.[0]?.[1]);
+    if (!Number.isFinite(price) || !Number.isFinite(closePrice) || closePrice <= 0) return null;
+    return { price, closePrice, closeAt, pct: ((price - closePrice) / closePrice) * 100 };
+}
+
 export async function getStockDetail(symbol: string, market: StockMarket): Promise<StockDetail> {
     const pair = `${symbol}USDT`;
     const closeAt = getLastSessionCloseMs(market);

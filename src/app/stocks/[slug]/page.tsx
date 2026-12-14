@@ -14,6 +14,7 @@ import { fmtPrice, fmtCompactKrw } from "../format";
 import { ArrowRight } from "lucide-react";
 import { AdSenseUnit } from "@/shared/ui/AdSenseUnit";
 import { CoupangBanner } from "@/shared/ui/CoupangBanner";
+import { PushAlertToggle } from "../PushAlertToggle";
 import { buttonClasses } from "@/shared/ui/button-styles";
 import { StockRoom } from "@/features/floors/StockRoom";
 import { StockLiveData } from "./StockLiveData";
@@ -423,6 +424,8 @@ export default async function StockTokenPage({
                     {`1달러 = ${detail.usdKrw.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}원 기준으로 환산했어요. 실제 체결은 USDT로 이루어집니다.`}
                 </p>
             )}
+
+            {token.market === "KR" && <PushAlertToggle slug={token.slug} />}
 
             {/* 쿠팡 배너는 가격 카드 바로 아래 — 가격 위에 두면 검색해서 들어온 사람이
                 찾던 숫자를 가린다. 맨 아래(FAQ 위)는 거의 노출이 안 됐다. */}

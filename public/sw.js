@@ -7,7 +7,7 @@
 // 죽는다. 그래서 요청을 가로채되 아무 처리도 하지 않고 네트워크로 흘려보낸다.
 // (respondWith를 부르지 않으면 브라우저가 평소대로 요청을 처리한다)
 //
-// 나중에 웹 푸시를 붙일 때 push·notificationclick 핸들러가 여기로 들어온다.
+// 맨 아래 push·notificationclick 핸들러는 종목 알림(웹 푸시)용이다.
 
 self.addEventListener("install", () => {
     // 이전 워커를 기다리지 않고 바로 활성화한다
@@ -27,4 +27,41 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", () => {
     // 의도적으로 비워둔다. respondWith를 부르지 않으므로 네트워크로 그대로 나간다.
+});
+
+// ── 웹 푸시 (/api/push/check가 보낸다) ──
+self.addEventListener("push", (event) => {
+    let data = {};
+    try {
+        data = event.data ? event.data.json() : {};
+    } catch {
+        // 형식이 깨진 메시지는 그냥 제목만이라도 띄운다
+    }
+    const title = data.title || "TradeHub";
+    event.waitUntil(
+        self.registration.showNotification(title, {
+            body: data.body || "",
+            icon: "/favicon.png",
+            badge: "/favicon.png",
+            // 같은 종목 알림은 새로 쌓지 않고 덮어쓴다
+            tag: data.tag,
+            renotify: Boolean(data.tag),
+            data: { url: data.url || "/stocks" },
+        }),
+    );
+});
+
+self.addEventListener("notificationclick", (event) => {
+    event.notification.close();
+    const url = new URL(event.notification.data?.url || "/stocks", self.location.origin).href;
+    event.waitUntil(
+        (async () => {
+            // 이미 열려 있는 탭이 있으면 그 탭을 쓴다
+            const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+            for (const w of wins) {
+                if (w.url === url && "focus" in w) return w.focus();
+            }
+            return self.clients.openWindow(url);
+        })(),
+    );
 });
