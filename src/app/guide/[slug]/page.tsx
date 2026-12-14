@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { guides, getGuideBySlug, getAllGuideSlugs } from "@/shared/lib/guides";
 import type { Guide } from "@/shared/lib/guides";
 import { AdSenseUnit } from "@/shared/ui/AdSenseUnit";
+import { CoupangBanner } from "@/shared/ui/CoupangBanner";
 
 export function generateStaticParams() {
   return getAllGuideSlugs().map((slug) => ({ slug }));
@@ -237,6 +238,7 @@ export default async function GuidePage({
               테두리와 여백은 남아서 본문 사이에 빈 줄만 뜬 것처럼 보인다.
               아래 FAQ 제목이 이미 구획을 나눠준다. */}
           <AdSenseUnit slot="7318540125" className="mt-12" />
+          <CoupangBanner subId="guide" className="mt-12" />
 
           {guide.faqs.length > 0 && (
             <section className="mt-14">

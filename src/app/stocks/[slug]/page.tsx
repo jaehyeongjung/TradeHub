@@ -13,6 +13,7 @@ import { fmtPrice, fmtCompactKrw } from "../format";
 
 import { ArrowRight } from "lucide-react";
 import { AdSenseUnit } from "@/shared/ui/AdSenseUnit";
+import { CoupangBanner } from "@/shared/ui/CoupangBanner";
 import { buttonClasses } from "@/shared/ui/button-styles";
 import { StockRoom } from "@/features/floors/StockRoom";
 import { StockLiveData } from "./StockLiveData";
@@ -589,6 +590,7 @@ export default async function StockTokenPage({
             </section>
 
             <AdSenseUnit slot="7318540125" className="my-12" />
+            <CoupangBanner subId="stock" className="my-12" />
 
             <section className="mt-12">
                 <SectionTitle>자주 묻는 질문</SectionTitle>

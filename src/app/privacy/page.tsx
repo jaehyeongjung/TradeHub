@@ -43,6 +43,7 @@ export default function PrivacyPage() {
                             "브라우저 로컬스토리지에 저장되는 모의투자 거래 내역, 테마 설정 등 (서버에 전송되지 않음)",
                             "서비스 이용 기록, 접속 IP, 브라우저 종류 (Google Analytics를 통해 익명 수집)",
                             "Google AdSense를 통한 광고 노출·클릭 관련 쿠키",
+                            "쿠팡 파트너스 배너를 통한 상품 클릭·구매 추적 쿠키",
                         ].map((item) => (
                             <li key={item} className="flex gap-2">
                                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#02C076]" />
@@ -59,6 +60,7 @@ export default function PrivacyPage() {
                             "회원 식별 및 서비스 제공",
                             "서비스 이용 분석 및 품질 개선",
                             "맞춤형 광고 표시 (Google AdSense)",
+                            "제휴 상품 추천 및 수수료 정산 (쿠팡 파트너스)",
                             "불법·부정 이용 탐지 및 방지",
                         ].map((item) => (
                             <li key={item} className="flex gap-2">
@@ -81,6 +83,10 @@ export default function PrivacyPage() {
                             {
                                 name: "Google AdSense",
                                 desc: "광고 게재를 위해 쿠키를 사용합니다. 관심 기반 광고를 비활성화하려면 Google 광고 설정을 이용하세요.",
+                            },
+                            {
+                                name: "쿠팡 파트너스",
+                                desc: "일부 페이지에 쿠팡 상품 배너를 게재합니다. 배너를 통해 상품을 구매하면 TradeHub가 쿠팡으로부터 일정액의 수수료를 받으며, 구매 추적을 위해 쿠팡이 쿠키를 사용합니다. 쿠팡의 개인정보처리방침이 적용됩니다.",
                             },
                             {
                                 name: "Supabase",

@@ -7,6 +7,7 @@ import { fmtUsd, formatKrw, fmtPrice, fmtCompactKrw as fmtCompactKrwShared } fro
 import { getMarketStatus } from "@/shared/lib/market-hours";
 import { StocksFallbackGrid } from "./StocksFallbackGrid";
 import { AdSenseUnit } from "@/shared/ui/AdSenseUnit";
+import { CoupangBanner } from "@/shared/ui/CoupangBanner";
 
 // 60초였을 때 종목 페이지들과 함께 Vercel Hobby 한도를 넘겼다. [slug]/page.tsx 참고.
 export const revalidate = 300;
@@ -279,6 +280,7 @@ export default async function StocksHubPage() {
             )}
 
             <AdSenseUnit slot="7318540125" className="my-10" />
+            <CoupangBanner subId="stockshub" className="my-10" />
 
 
             <section className="mt-16">
