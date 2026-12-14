@@ -424,6 +424,10 @@ export default async function StockTokenPage({
                 </p>
             )}
 
+            {/* 쿠팡 배너는 가격 카드 바로 아래 — 가격 위에 두면 검색해서 들어온 사람이
+                찾던 숫자를 가린다. 맨 아래(FAQ 위)는 거의 노출이 안 됐다. */}
+            <CoupangBanner subId="stock" className="mt-8" />
+
             {/* ── 층 단면도 + 대화방 ──
                 가격 다음 자리를 서술형 본문이 아니라 방에 준다. 가격만 확인하고 이탈하는
                 흐름을 끊는 게 이 페이지의 목적이고, 서술형 본문은 아래에 그대로 남아 있어
@@ -590,7 +594,6 @@ export default async function StockTokenPage({
             </section>
 
             <AdSenseUnit slot="7318540125" className="my-12" />
-            <CoupangBanner subId="stock" className="my-12" />
 
             <section className="mt-12">
                 <SectionTitle>자주 묻는 질문</SectionTitle>

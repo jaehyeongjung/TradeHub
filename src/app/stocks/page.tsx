@@ -254,6 +254,10 @@ export default async function StocksHubPage() {
                 </div>
             </header>
 
+            {/* 쿠팡 배너는 장 상태 카드 바로 아래 — 맨 아래 두면 거의 아무도 못 봤다.
+                시세 표 위에 두되 헤더(제목·설명·장 상태)는 가리지 않는다. */}
+            <CoupangBanner subId="stockshub" className="mt-10" />
+
             {/* 서버 fetch가 막혔을 때(배포 리전 지역 차단 등) 브라우저에서 직접 받아 채운다 */}
             {rows.length === 0 && <StocksFallbackGrid usdKrw={usdKrw} />}
 
@@ -280,7 +284,6 @@ export default async function StocksHubPage() {
             )}
 
             <AdSenseUnit slot="7318540125" className="my-10" />
-            <CoupangBanner subId="stockshub" className="my-10" />
 
 
             <section className="mt-16">
